@@ -1,0 +1,61 @@
+name: Publish verified Haraj 1.0.4 direct
+on:
+  push:
+    branches: [a500-release-1.0.4-direct.5]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble already-signed APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --proto '=https' 'https://github.com/ahmedalhanbshi/haraj-yamani-download-site/releases/download/v1.0.2-demo.3/haraj-yamani-demo.apk' -o /tmp/prior.apk
+          python3 - <<'PY'
+          import pathlib, hashlib, json, zipfile
+          root=pathlib.Path("release-data/1.0.4-direct.5")
+          m=json.loads((root/"manifest.json").read_text())
+          h=lambda data:hashlib.sha256(data).hexdigest()
+          old=pathlib.Path("/tmp/prior.apk").read_bytes()
+          assert len(old)==m["old_size"] and h(old)==m["old_sha256"]
+          assert m["package"]=="com.harajyamani.app" and m["version"]=="1.0.4" and m["version_code"]==5
+          with open("haraj-yamani.apk","wb") as out:
+              for i,p in enumerate(m["parts"]):
+                  if "old_offset" in p:
+                      b=old[p["old_offset"]:p["old_offset"]+p["size"]]
+                  else:
+                      assert pathlib.PurePath(p["file"]).name==p["file"]
+                      b=(root/p["file"]).read_bytes()
+                  assert len(b)==p["size"] and h(b)==p["sha256"]
+                  out.write(b)
+          data=pathlib.Path("haraj-yamani.apk").read_bytes()
+          assert len(data)==m["new_size"] and h(data)==m["new_sha256"]
+          with zipfile.ZipFile("haraj-yamani.apk") as z:
+              assert z.testzip() is None
+              names=set(z.namelist())
+              for abi in ("armeabi-v7a","arm64-v8a","x86_64"):
+                  for lib in ("libapp.so","libflutter.so"):
+                      assert f"lib/{abi}/{lib}" in names
+          print("Verified exact signed APK reconstruction", len(data), h(data))
+          PY
+          BT=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs haraj-yamani.apk > /tmp/signature.txt
+          grep -qi '6ec03025ff0ecdc7978c1485a5aae848948d0381f006f7f0216408a2cad23d5d' /tmp/signature.txt
+          "$BT/aapt" dump badging haraj-yamani.apk > /tmp/badging.txt
+          grep -q "name='com.harajyamani.app' versionCode='5' versionName='1.0.4'" /tmp/badging.txt
+          grep -q "android.permission.REQUEST_INSTALL_PACKAGES" /tmp/badging.txt
+      - name: Publish pre-release asset to Haraj download repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v1.0.4-direct.5 >/dev/null 2>&1; then
+            echo 'Tag already exists; never overwrite a signed release.' >&2
+            exit 1
+          fi
+          gh release create v1.0.4-direct.5 haraj-yamani.apk --target main --prerelease --title 'حراج يمني 1.0.4 (تجريبي)' --notes 'تحديث مباشر آمن، تحسين الهوية وتجهيز الإصدار التجريبي. الخادم التجاري غير متاح مؤقتًا.'
+          gh release view v1.0.4-direct.5 --json tagName,isPrerelease,assets
