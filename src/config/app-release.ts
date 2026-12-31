@@ -35,15 +35,15 @@ export const siteBrand = {
 // is the same signed official application, temporarily served only by the owner's LAN.
 export const homeSiteRelease = {
   ...appRelease,
-  versionName: "1.0.19",
-  versionCode: 20,
-  apkSize: "64.8 MB",
-  apkBytes: 67918404,
-  sha256: "8db287b7f12e14e4b6605f75f1da7dcf1eea3f5e23b9dcd44acff2e10f9d43eb",
+  versionName: "1.0.20",
+  versionCode: 21,
+  apkSize: "64.9 MB",
+  apkBytes: 68016712,
+  sha256: "3d6a755ef90e9b7fa74973c59ef930f39fd8c64507646559540b80aa77798d5f",
   releaseNotes: [
-    "إصلاح غياب إشعارات أندرويد بسبب حذف مورد أيقونة التنبيه أثناء البناء.",
-    "قناة مستقلة للرسائل وتنبيهات الحسابات المحفوظة أثناء فتح التطبيق.",
-    "زر لاختبار وصول إشعار الجوال من إعدادات الإشعارات.",
+    "عرض صورة المرسل واسمه ونص الرسالة بتنسيق إشعارات المحادثات.",
+    "خيار إخفاء نص الرسالة مع حماية خصوصية المستلم.",
+    "وصول التنبيه حتى إذا تعذر تحميل صورة المرسل.",
   ],
   apkDownloadUrl: "http://192.168.8.143:8787/download-preview",
 } as const;
