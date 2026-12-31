@@ -35,15 +35,15 @@ export const siteBrand = {
 // is the same signed official application, temporarily served only by the owner's LAN.
 export const homeSiteRelease = {
   ...appRelease,
-  versionName: "1.0.16",
-  versionCode: 17,
+  versionName: "1.0.17",
+  versionCode: 18,
   apkSize: "64.8 MB",
-  apkBytes: 67900456,
-  sha256: "cb2ccd770df814931e89ab9a024f6297e6014740e96dd4029de38c50da0ea77c",
+  apkBytes: 67916844,
+  sha256: "0858dd638982e86e8155d9d1c10fa201d57019621aa3834bc9aed13cc1e55997",
   releaseNotes: [
-    "تحديث المحادثات تلقائيًا أثناء ظهورها فقط.",
-    "تقليل طلبات القراءة المتكررة وحفظ تنبيه فشل الإرسال.",
-    "تصحيح توقيت الرسائل.",
+    "إصلاح تصنيف إشعارات الدردشة والتعليقات ووجهة فتحها.",
+    "تصميم محادثة جديد بهوية حراج يمني.",
+    "تنبيهات الحسابات المحفوظة أثناء فتح التطبيق، وتسريع تحميل المحادثة.",
   ],
   apkDownloadUrl: "http://192.168.8.143:8787/download-preview",
 } as const;
