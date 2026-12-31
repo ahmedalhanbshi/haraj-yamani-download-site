@@ -1,452 +1,100 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import styles from "./page.module.css";
+import styles from "./store.module.css";
 import { appRelease } from "@/config/app-release";
-import {
-  AndroidIcon,
-  BadgeCheckIcon,
-  DownloadIcon,
-  FilterIcon,
-  MapPinIcon,
-  PhotosIcon,
-  PlusIcon,
-  SearchIcon,
-  ShieldCheckIcon,
-  TagIcon,
-  UsersIcon,
-  WhatsappIcon,
-} from "@/components/icons";
+import { AndroidIcon, DownloadIcon, FilterIcon, MapPinIcon, PlusIcon, SearchIcon, ShieldCheckIcon, PhotosIcon } from "@/components/icons";
 
-const versionItems = [
-  {
-    label: "الإصدار",
-    value: <MetricValue>{appRelease.versionName}</MetricValue>,
-    icon: <PlusIcon width={22} height={22} />,
-  },
-  {
-    label: "رقم البناء",
-    value: <MetricValue>{appRelease.versionCode}</MetricValue>,
-    icon: <BadgeCheckIcon width={22} height={22} />,
-  },
-  {
-    label: "حجم التطبيق",
-    value: <MetricValue>{appRelease.apkSize}</MetricValue>,
-    icon: <DownloadIcon width={22} height={22} />,
-  },
-  {
-    label: "النظام",
-    value: <MetricValue>Android</MetricValue>,
-    icon: <AndroidIcon width={22} height={22} />,
-  },
-  {
-    label: "الحد الأدنى",
-    value: (
-      <span>
-        <MetricValue>Android 7.0</MetricValue> أو أحدث
-      </span>
-    ),
-    icon: <AndroidIcon width={22} height={22} />,
-  },
+const previews = [
+  { title: "تصفّح السوق", subtitle: "الأقسام والإعلانات في مكان واحد", src: "/previews/home.png" },
+  { title: "اعثر على ما تبحث عنه", subtitle: "بحث وفلاتر حسب القسم والموقع", src: "/previews/search.png" },
+  { title: "اعرض ما تبيعه", subtitle: "أضف إعلانك وصور المنتج", src: "/previews/create.png" },
 ];
-
 const features = [
-  {
-    title: "نشر الإعلانات بسهولة",
-    text: "أضف إعلانك بخطوات بسيطة وواضحة.",
-    icon: <PlusIcon width={26} height={26} />,
-  },
-  {
-    title: "تصنيفات وفلاتر متقدمة",
-    text: "اعثر على المطلوب بسرعة من الفئات.",
-    icon: <FilterIcon width={26} height={26} />,
-  },
-  {
-    title: "رفع عدة صور للإعلان",
-    text: "اعرض منتجك بشكل أوضح وأكثر ثقة.",
-    icon: <PhotosIcon width={26} height={26} />,
-  },
-  {
-    title: "البحث حسب التصنيف والمنطقة",
-    text: "نتائج أدق وسرعة في الوصول للإعلان.",
-    icon: <SearchIcon width={26} height={26} />,
-  },
-  {
-    title: "واجهة عربية تدعم RTL",
-    text: "قراءة مريحة واتجاه منطقي للمحتوى.",
-    icon: <MapPinIcon width={26} height={26} />,
-  },
-  {
-    title: "حسابات شخصية للمستخدمين",
-    text: "ملف واضح، وإدارة أسهل للإعلانات.",
-    icon: <UsersIcon width={26} height={26} />,
-  },
+  { title: "كل ما تحتاجه في سوق واحد", text: "سيارات، عقارات، أجهزة، أثاث، خدمات والمزيد.", icon: <SearchIcon /> },
+  { title: "ابحث في منطقتك", text: "تصفّح الإعلانات حسب المحافظة والقسم والسعر.", icon: <MapPinIcon /> },
+  { title: "أضف إعلانك بسهولة", text: "صف منتجك وأضف صوره والسعر ووسيلة التواصل.", icon: <PlusIcon /> },
+  { title: "تفاصيل واضحة", text: "اطّلع على الصور ومعلومات الإعلان قبل التواصل مع البائع.", icon: <PhotosIcon /> },
+  { title: "فلترة وفرز", text: "ضيّق نتائج البحث لتصل إلى الإعلان المناسب.", icon: <FilterIcon /> },
+  { title: "تحديثات من التطبيق", text: "تحقّق من توفر إصدار جديد وثبّته دون العودة إلى الموقع.", icon: <DownloadIcon /> },
 ];
-
-const steps = [
-  "اضغط تحميل التطبيق",
-  "افتح ملف APK",
-  "اسمح بالتثبيت",
-  "ثبّت وافتح التطبيق",
-];
-
-const safetyPoints = [
-  "الملف موقع ومتاح من هذا الموقع الرسمي فقط.",
-  "ننصح بتحميل التطبيق من هذا الموقع فقط.",
-  "لا تحوّل أي مبلغ قبل المعاينة والتأكد من السلعة والبائع.",
-  "حراج يمني منصة وسيطة ولا يضمن عمليات الدفع أو التسليم.",
-];
-
-function SectionHeading({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
-  return (
-    <div className={styles.sectionHeading}>
-      <h2>{title}</h2>
-      <p>{description}</p>
-    </div>
-  );
-}
-
-function AppDownloadButton({
-  className,
-  children,
-}: {
-  className: string;
-  children: ReactNode;
-}) {
-  return (
-    <a className={className} href={appRelease.apkDownloadPath} download>
-      <DownloadIcon width={20} height={20} />
-      <span>{children}</span>
-    </a>
-  );
-}
-
-function MetricValue({ children }: { children: ReactNode }) {
-  return (
-    <span className={styles.ltrValue} dir="ltr">
-      {children}
-    </span>
-  );
-}
-
 export default function Home() {
   return (
     <main className={styles.page}>
-      <div className={styles.backdrop} aria-hidden="true">
-        <span className={styles.backdropBlobA} />
-        <span className={styles.backdropBlobB} />
-        <span className={styles.backdropBlobC} />
-      </div>
-
-      <header className={styles.header}>
+      <header className={styles.topbar}>
         <div className={styles.shell}>
-          <div className={styles.headerInner}>
-            <div className={styles.brand}>
-              <div className={styles.brandMark}>
-                <Image
-                  src="/brand/icon-maskable-512.png"
-                  alt="شعار حراج يمني"
-                  fill
-                  priority
-                  sizes="56px"
-                  style={{ objectFit: "contain" }}
-                />
-              </div>
-              <div className={styles.brandText}>
-                <div className={styles.brandName}>حراج يمني</div>
-                <div className={styles.brandSub}>منصة إعلانات يمنية موثوقة</div>
-              </div>
-            </div>
-
-            <AppDownloadButton className={styles.headerCta}>
-              تحميل التطبيق
-            </AppDownloadButton>
-          </div>
+          <span className={styles.eyebrow}>الموقع الرسمي للتطبيق</span>
+          <nav aria-label="روابط سريعة"><a href="#features">المزايا</a><Link href={appRelease.installPath}>التثبيت</Link></nav>
         </div>
       </header>
 
-      <section className={styles.heroSection}>
-        <div className={styles.shell}>
-          <div className={styles.heroCard}>
-            <div className={styles.heroCopy}>
-              <span className={styles.badge}>نسخة تجريبية</span>
-              <h1 className={styles.heroTitle}>
-                بيع و<span className={styles.heroAccent}>اشترِ</span> في اليمن بسهولة
-              </h1>
-              <p className={styles.heroDescription}>
-                حراج يمني منصة إعلانات مبوبة تساعدك على عرض وشراء السيارات والعقارات والجوالات
-                وغيرها بسهولة.
-              </p>
-
-              <div className={styles.heroActions}>
-                <AppDownloadButton className={styles.primaryButton}>
-                  تحميل للأندرويد
-                </AppDownloadButton>
-                <Link className={styles.secondaryButton} href={appRelease.installPath}>
-                  تعليمات التثبيت
-                </Link>
-              </div>
-
-              <p className={styles.heroNote}>
-                ملف APK رسمي من حراج يمني — النسخة غير منشورة حاليًا على Google Play
-              </p>
-
-              <p className={styles.heroNote} role="status">
-                نسخة تجريبية: خادم السوق متوقف مؤقتًا؛ ستعمل الإعلانات والحسابات عند إعادة تشغيله. التحقق من التحديثات مستقل عن خادم السوق.
-              </p>
-
-              <div className={styles.trustRow} aria-label="نقاط الثقة">
-                <div className={styles.trustItem}>
-                  <BadgeCheckIcon width={18} height={18} />
-                  <span>خفيف وسريع</span>
-                </div>
-                <div className={styles.trustItem}>
-                  <BadgeCheckIcon width={18} height={18} />
-                  <span>واجهة عربية</span>
-                </div>
-                <div className={styles.trustItem}>
-                  <WhatsappIcon width={18} height={18} />
-                  <span>تواصل واتساب</span>
-                </div>
-              </div>
-            </div>
-
-            <div className={styles.phoneStage} aria-hidden="true">
-              <div className={styles.phoneGlow} />
-              <div className={styles.phoneFrame}>
-                <div className={styles.phoneNotch} />
-                <div className={styles.phoneScreen}>
-                  <div className={styles.phoneScreenBg} />
-                  <div className={styles.phoneTopBar}>
-                    <span>9:41</span>
-                    <span>{appRelease.appName}</span>
-                  </div>
-                  <div className={styles.phoneContent}>
-                    <div className={styles.phoneHeroStrip}>
-                      <div className={styles.phoneHeroLogo}>
-                        <Image
-                          src="/brand/icon-maskable-512.png"
-                          alt=""
-                          fill
-                          sizes="112px"
-                          style={{ objectFit: "contain" }}
-                        />
-                      </div>
-                      <div>
-                        <div className={styles.phoneHeroTitle}>حراج يمني</div>
-                        <div className={styles.phoneHeroSub}>بيع وشراء بسهولة</div>
-                      </div>
-                    </div>
-
-                    <div className={styles.phoneSearch}>
-                      <SearchIcon width={18} height={18} />
-                      <span>ابحث عن إعلان أو قسم</span>
-                    </div>
-
-                    <div className={styles.phoneChips}>
-                      {["سيارات", "عقارات", "جوالات"].map((item) => (
-                        <div key={item} className={styles.phoneChip}>
-                          <TagIcon width={16} height={16} />
-                          <span>{item}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className={styles.phoneListing}>
-                      <div className={styles.phoneListingHeader}>
-                        <span>إعلانات مميزة</span>
-                        <span>عرض الكل</span>
-                      </div>
-                      <div className={styles.phoneCards}>
-                        <article className={styles.phoneCard}>
-                          <div className={styles.phoneCardImage}>
-                            <Image
-                              src="/brand/splash.png"
-                              alt="لقطة من تطبيق حراج يمني"
-                              fill
-                              sizes="160px"
-                              style={{ objectFit: "cover" }}
-                            />
-                          </div>
-                          <div className={styles.phoneCardBody}>
-                            <div className={styles.phoneCardTitle}>واجهة عربية واضحة</div>
-                            <div className={styles.phoneCardText}>تجربة مرتبة وسريعة</div>
-                          </div>
-                        </article>
-                        <article className={styles.phoneCard}>
-                          <div className={styles.phoneCardImageAlt}>
-                            <div className={styles.phoneCardIcon}>
-                              <PhotosIcon width={24} height={24} />
-                            </div>
-                          </div>
-                          <div className={styles.phoneCardBody}>
-                            <div className={styles.phoneCardTitle}>رفع عدة صور</div>
-                            <div className={styles.phoneCardText}>تفاصيل أوضح للإعلان</div>
-                          </div>
-                        </article>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <div className={styles.shell}>
+        <section className={styles.hero} aria-labelledby="app-title">
+          <Image src="/brand/icon-maskable-512.png" alt="شعار حراج يمني" width={128} height={128} priority className={styles.appIcon} />
+          <div className={styles.heroCopy}>
+            <p className={styles.category}>تسوّق · إعلانات مبوبة</p>
+            <h1 id="app-title">{appRelease.appName}</h1>
+            <p className={styles.tagline}>سوقك اليمني، أينما كنت.</p>
+            <a className={styles.download} href={appRelease.apkDownloadPath}><DownloadIcon width={21} height={21} /> تحميل التطبيق</a>
+            <p className={styles.platform}><AndroidIcon width={16} height={16} /> Android <span>·</span> تحميل مباشر</p>
           </div>
-        </div>
-      </section>
+        </section>
+        <dl className={styles.stats}>
+          <div><dt>الإصدار</dt><dd dir="ltr">{appRelease.versionName}</dd></div>
+          <div><dt>الحجم</dt><dd dir="ltr">{appRelease.apkSize}</dd></div>
+          <div><dt>التوافق</dt><dd dir="ltr">Android 7+</dd></div>
+          <div><dt>التصنيف</dt><dd>تسوّق</dd></div>
+        </dl>
 
-      <section className={styles.section}>
-        <div className={styles.shell}>
-          <SectionHeading
-            title="معلومات الإصدار"
-            description="تفاصيل الإصدار والحجم والنظام موضوعة هنا بشكل واضح ومختصر."
-          />
-
-          <div className={styles.versionGrid}>
-            {versionItems.map((item) => (
-              <article key={item.label} className={styles.infoCard}>
-                <div className={styles.infoIcon}>{item.icon}</div>
-                <div className={styles.infoLabel}>{item.label}</div>
-                <div className={styles.infoValue}>{item.value}</div>
-              </article>
+        <section className={styles.gallery} aria-labelledby="gallery-title">
+          <div className={styles.heading}><h2 id="gallery-title">لمحة من التطبيق</h2><span>معاينة ببيانات تجريبية</span></div>
+          <div className={styles.galleryRail} tabIndex={0} aria-label="صور واجهات حراج يمني، مرّر للمزيد">
+            {previews.map((p, i) => (
+              <figure key={p.src} className={styles.preview} data-index={i}>
+                <figcaption><h3>{p.title}</h3><p>{p.subtitle}</p></figcaption>
+                <div className={styles.screen}><Image src={p.src} alt={p.title + " في واجهة التطبيق"} width={780} height={1688} sizes="(max-width: 640px) 240px, 290px" unoptimized /></div>
+              </figure>
             ))}
           </div>
-        </div>
-      </section>
+          <p className={styles.galleryHint}>مرّر لمشاهدة الواجهات</p>
+        </section>
 
-      <section className={styles.section}>
-        <div className={styles.shell}>
-          <SectionHeading
-            title="مميزات التطبيق"
-            description="ستة كروت فقط تلخص القيمة الأساسية بدون ازدحام بصري."
-          />
+        <section className={styles.section} aria-labelledby="description-title">
+          <h2 id="description-title">عن التطبيق</h2>
+          <p className={styles.description}>حراج يمني يجمع البائع والمشتري في منصة عربية للإعلانات المبوبة. ابحث عما تحتاجه، تصفّح الإعلانات حسب موقعك، أو اعرض منتجاتك وخدماتك وتواصل مباشرة مع الطرف الآخر.</p>
+          <div className={styles.notice} role="status"><span className={styles.statusDot} /><div><strong>نسخة تجريبية متاحة للتحميل</strong><p>خدمات السوق والتسجيل والإعلانات ستعود عند إعادة تشغيل الخادم. بإمكانك تحميل التطبيق الآن.</p></div></div>
+        </section>
+        <section className={styles.section} id="features">
+          <h2>مزايا حراج يمني</h2>
+          <div className={styles.features}>{features.map(f=><article className={styles.feature} key={f.title}><span className={styles.featureIcon}>{f.icon}</span><div><h3>{f.title}</h3><p>{f.text}</p></div></article>)}</div>
+        </section>
 
-          <div className={styles.featureGrid}>
-            {features.map((feature) => (
-              <article key={feature.title} className={styles.featureCard}>
-                <div className={styles.featureIcon}>{feature.icon}</div>
-                <h3 className={styles.featureTitle}>{feature.title}</h3>
-                <p className={styles.featureText}>{feature.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+        <section className={styles.section} aria-labelledby="install-title">
+          <h2 id="install-title">كيف تثبّت التطبيق؟</h2>
+          <ol className={styles.steps}>
+            <li>اضغط على تحميل التطبيق وانتظر اكتمال التنزيل.</li>
+            <li>افتح ملف APK من التنزيلات في هاتفك.</li>
+            <li>إذا طلب أندرويد الإذن بالتثبيت من هذا المصدر، امنحه مؤقتًا وأكمل التثبيت.</li>
+          </ol>
+          <Link className={styles.textLink} href={appRelease.installPath}>عرض تعليمات التثبيت بالتفصيل ←</Link>
+        </section>
 
-      <section className={styles.section}>
-        <div className={styles.shell}>
-          <SectionHeading
-            title="خطوات تثبيت التطبيق"
-            description="الخطوات مكتوبة بلغة بسيطة لمستخدم غير تقني."
-          />
+        <section className={styles.section} aria-labelledby="info-title">
+          <h2 id="info-title">معلومات التطبيق</h2>
+          <dl className={styles.info}>
+            <div><dt>الناشر</dt><dd>حراج يمني</dd></div>
+            <div><dt>الإصدار الحالي</dt><dd dir="ltr">{appRelease.versionName} ({appRelease.versionCode})</dd></div>
+            <div><dt>اللغة</dt><dd>العربية</dd></div>
+            <div><dt>نظام التشغيل</dt><dd>{appRelease.minimumAndroidLabel}</dd></div>
+          </dl>
+          <div className={styles.safe}><ShieldCheckIcon width={22} height={22} /><p>حمّل التطبيق من الموقع الرسمي فقط، وتحقق من المنتج والبائع قبل الدفع.</p></div>
+        </section>
 
-          <div className={styles.installLayout}>
-            <div className={styles.stepsTimeline}>
-              {steps.map((step, index) => (
-                <article key={step} className={styles.stepCard}>
-                  <div className={styles.stepNumber}>{index + 1}</div>
-                  <h3 className={styles.stepTitle}>{step}</h3>
-                  <p className={styles.stepText}>
-                    {index === 0 && "استخدم زر التحميل في أعلى الصفحة أو في قسم البداية."}
-                    {index === 1 && "بعد انتهاء التنزيل ستجد الملف في التنزيلات أو عبر الإشعار."}
-                    {index === 2 && "إن طلب Android الإذن ففعله مؤقتًا لإتمام التثبيت."}
-                    {index === 3 && "بعد التثبيت افتح التطبيق وابدأ التصفح مباشرة."}
-                  </p>
-                </article>
-              ))}
-            </div>
-
-            <div className={styles.warningBox}>
-              هذه نسخة تجريبية غير منشورة حاليًا على Google Play.
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.shell}>
-          <div className={styles.safetyCard}>
-            <div className={styles.safetyCopy}>
-              <SectionHeading
-                title="الأمان والموثوقية"
-                description="حمّل الملف من المصدر الرسمي فقط واتبع احتياطات الشراء المعتادة."
-              />
-
-              <div className={styles.safetyList}>
-                {safetyPoints.map((point) => (
-                  <div key={point} className={styles.safetyItem}>
-                    <ShieldCheckIcon width={20} height={20} />
-                    <p>{point}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className={styles.safetyVisual} aria-hidden="true">
-              <div className={styles.safetyGlow} />
-              <div className={styles.safetyLogoWrap}>
-                <div className={styles.safetyLogoInner}>
-                  <Image
-                    src="/brand/icon-maskable-512.png"
-                    alt=""
-                    fill
-                    priority
-                    sizes="160px"
-                    style={{ objectFit: "contain" }}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <footer className={styles.footer}>
-        <div className={styles.shell}>
-          <div className={styles.footerInner}>
-            <div className={styles.footerBrandRow}>
-              <div className={styles.footerBrand}>
-                <div className={styles.brandMark}>
-                  <Image
-                    src="/brand/icon-maskable-512.png"
-                    alt="شعار حراج يمني"
-                    fill
-                    sizes="56px"
-                    style={{ objectFit: "contain" }}
-                  />
-                </div>
-                <div>
-                  <div className={styles.footerBrandName}>حراج يمني</div>
-                  <div className={styles.footerBrandText}>جميع الحقوق محفوظة</div>
-                </div>
-              </div>
-
-              <div className={styles.footerVersion}>
-                <div>
-                  الإصدار <MetricValue>{appRelease.versionName}</MetricValue>
-                </div>
-                <div>
-                  البناء <MetricValue>{appRelease.versionCode}</MetricValue>
-                </div>
-                <div>
-                  <MetricValue>Android 7.0</MetricValue> أو أحدث
-                </div>
-              </div>
-            </div>
-
-            <nav className={styles.footerLinks} aria-label="روابط الموقع">
-              <Link href={appRelease.privacyPolicyPath}>سياسة الخصوصية</Link>
-              <Link href={appRelease.installPath}>تعليمات التثبيت</Link>
-              <a href={`mailto:${appRelease.contactEmail}`}>تواصل معنا</a>
-            </nav>
-          </div>
-        </div>
-      </footer>
+        <footer className={styles.footer}>
+          <Image src="/brand/icon-maskable-192.png" alt="" width={44} height={44} />
+          <div><strong>حراج يمني</strong><p>جميع الحقوق محفوظة</p></div>
+          <nav aria-label="روابط الدعم"><Link href={appRelease.privacyPolicyPath}>الخصوصية</Link><a href={`mailto:${appRelease.contactEmail}`}>تواصل معنا</a></nav>
+        </footer>
+      </div>
     </main>
   );
 }

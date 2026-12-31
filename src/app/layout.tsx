@@ -17,10 +17,10 @@ const thmanyah = localFont({
 });
 
 const siteDescription =
-  "الموقع الرسمي لتحميل تطبيق حراج يمني لنظام Android مع نسخة Demo تجريبية وتعليمات التثبيت وروابط الإصدار.";
+  "حراج يمني، سوقك اليمني للإعلانات المبوبة. استكشف مزايا التطبيق وحمّل إصدار أندرويد من الموقع الرسمي.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://haraj-yamani.example"),
+  metadataBase: new URL("https://harajyamanidownloadsite.vercel.app"),
   title: {
     default: `${appRelease.appName} | الموقع الرسمي للتحميل`,
     template: `%s | ${appRelease.appName}`,
