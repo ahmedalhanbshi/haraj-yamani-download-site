@@ -35,15 +35,15 @@ export const siteBrand = {
 // is the same signed official application, temporarily served only by the owner's LAN.
 export const homeSiteRelease = {
   ...appRelease,
-  versionName: "1.0.17",
-  versionCode: 18,
+  versionName: "1.0.18",
+  versionCode: 19,
   apkSize: "64.8 MB",
   apkBytes: 67916844,
-  sha256: "0858dd638982e86e8155d9d1c10fa201d57019621aa3834bc9aed13cc1e55997",
+  sha256: "99ddb2c6af558adef88d3f309207ecea40dfa7472460c277b85d9052c043f813",
   releaseNotes: [
-    "إصلاح تصنيف إشعارات الدردشة والتعليقات ووجهة فتحها.",
-    "تصميم محادثة جديد بهوية حراج يمني.",
-    "تنبيهات الحسابات المحفوظة أثناء فتح التطبيق، وتسريع تحميل المحادثة.",
+    "فصل الرسائل عن الإشعارات العامة، مع عداد مستقل للرسائل غير المقروءة.",
+    "قراءة الإشعارات العامة لا تؤثر في المحادثات.",
+    "تحديث العداد بعد فتح المحادثة مع الحفاظ على تنبيهات الرسائل.",
   ],
   apkDownloadUrl: "http://192.168.8.143:8787/download-preview",
 } as const;
