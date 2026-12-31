@@ -1,10 +1,9 @@
-import { appRelease } from "@/config/app-release";
+import { homeSiteRelease as appRelease } from "@/config/app-release";
 
 export const dynamic = "force-dynamic";
 
 export function GET() {
-  // Let the browser download directly from the immutable release asset.
-  // This preserves range/resume and avoids proxying large APKs through Vercel.
+  // Browser downloads directly from the private home server; no public tunnel.
   return new Response(null, {
     status: 307,
     headers: {

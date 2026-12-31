@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./store.module.css";
-import { appRelease } from "@/config/app-release";
+import { homeSiteRelease as appRelease } from "@/config/app-release";
 import { AndroidIcon, DownloadIcon, FilterIcon, MapPinIcon, PlusIcon, SearchIcon, ShieldCheckIcon, PhotosIcon } from "@/components/icons";
 
 const previews = [
@@ -61,7 +61,7 @@ export default function Home() {
         <section className={styles.section} aria-labelledby="description-title">
           <h2 id="description-title">عن التطبيق</h2>
           <p className={styles.description}>حراج يمني يجمع البائع والمشتري في منصة عربية للإعلانات المبوبة. ابحث عما تحتاجه، تصفّح الإعلانات حسب موقعك، أو اعرض منتجاتك وخدماتك وتواصل مباشرة مع الطرف الآخر.</p>
-          <div className={styles.notice} role="status"><span className={styles.statusDot} /><div><strong>نسخة تجريبية متاحة للتحميل</strong><p>خدمات السوق والتسجيل والإعلانات ستعود عند إعادة تشغيل الخادم. بإمكانك تحميل التطبيق الآن.</p></div></div>
+          <div className={styles.notice} role="status"><span className={styles.statusDot} /><div><strong>التطبيق الأساسي متاح على شبكة البيت</strong><p>خدمات السوق والتسجيل والدردشة تعمل حاليًا على شبكة البيت المتصلة باللابتوب. زر التحميل ينزّل أحدث نسخة أساسية مباشرة، ولا تعمل الخدمة خارج هذه الشبكة مؤقتًا.</p></div></div>
         </section>
         <section className={styles.section} id="features">
           <h2>مزايا حراج يمني</h2>
@@ -82,7 +82,7 @@ export default function Home() {
           <h2 id="info-title">معلومات التطبيق</h2>
           <dl className={styles.info}>
             <div><dt>الناشر</dt><dd>حراج يمني</dd></div>
-            <div><dt>الإصدار الحالي</dt><dd dir="ltr">{appRelease.versionName} ({appRelease.versionCode})</dd></div>
+            <div><dt>الإصدار الحالي</dt><dd dir="ltr">{appRelease.versionName}</dd></div>
             <div><dt>اللغة</dt><dd>العربية</dd></div>
             <div><dt>نظام التشغيل</dt><dd>{appRelease.minimumAndroidLabel}</dd></div>
           </dl>

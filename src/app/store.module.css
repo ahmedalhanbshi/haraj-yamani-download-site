@@ -10,7 +10,7 @@
 .category{font-size:.8rem;font-weight:700;margin:0 0 3px;color:var(--brand)}
 .hero h1{font-size:clamp(2rem,4.7vw,3.1rem);line-height:1.12;letter-spacing:-.035em;margin:0;font-weight:900}
 .tagline{color:var(--muted);font-size:1.12rem;margin:7px 0 17px;font-weight:500}
-.download{display:inline-flex;align-items:center;justify-content:center;gap:10px;color:white;background:var(--brand);padding:12px 27px;border-radius:100px;font-weight:700;font-size:1rem;min-height:46px;transition:background .15s}
+.download{display:inline-flex;align-items:center;justify-content:center;gap:10px;color:#111827;background:#ff751f;padding:12px 27px;border-radius:100px;font-weight:700;font-size:1rem;min-height:46px;transition:background .15s}
 .download:hover{background:#79371d}
 .platform{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);margin:8px 0 0}
 .stats{margin:0;padding:19px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}

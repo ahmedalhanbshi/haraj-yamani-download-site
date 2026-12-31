@@ -1,6 +1,6 @@
 import Link from "next/link";
 import styles from "../page.module.css";
-import { appRelease } from "@/config/app-release";
+import { homeSiteRelease as appRelease } from "@/config/app-release";
 import { AndroidIcon, DownloadIcon } from "@/components/icons";
 
 export const metadata = {
@@ -23,7 +23,7 @@ export default function InstallPage() {
           <div className={styles.sectionHeading}>
             <h1>تعليمات التثبيت</h1>
             <div className={styles.underline} />
-            <p>اتبع هذه الخطوات لتثبيت نسخة Android التجريبية من {appRelease.appName}.</p>
+            <p>اتبع هذه الخطوات لتثبيت التطبيق الأساسي على شبكة البيت من {appRelease.appName}.</p>
           </div>
 
           <div className={styles.steps}>
@@ -51,7 +51,7 @@ export default function InstallPage() {
           </div>
 
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 18 }}>
-            <a className={styles.primaryButton} href={appRelease.apkDownloadPath} download>
+            <a className={styles.primaryButton} href={appRelease.apkDownloadPath}>
               <DownloadIcon width={22} height={22} />
               <span>تحميل APK</span>
             </a>

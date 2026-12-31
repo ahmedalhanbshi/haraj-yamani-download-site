@@ -26,7 +26,17 @@ export const appRelease = {
 } as const;
 
 export const siteBrand = {
-  primaryColor: "#b45c36",
+  primaryColor: "#ff751f",
   secondaryColor: "#ad4e3e",
   neutralBackground: "#faf8f5",
+} as const;
+
+// The public updater manifest stays on the last public release. The site download
+// is the same signed official application, temporarily served only by the owner's LAN.
+export const homeSiteRelease = {
+  ...appRelease,
+  versionName: "1.0.7 والأحدث",
+  versionCode: 8,
+  apkSize: "حوالي 64 MB",
+  apkDownloadUrl: "http://192.168.8.143:8787/download-preview",
 } as const;
