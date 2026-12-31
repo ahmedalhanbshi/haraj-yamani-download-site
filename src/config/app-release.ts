@@ -35,8 +35,8 @@ export const siteBrand = {
 // is the same signed official application, temporarily served only by the owner's LAN.
 export const homeSiteRelease = {
   ...appRelease,
-  versionName: "1.0.7 والأحدث",
-  versionCode: 8,
-  apkSize: "حوالي 64 MB",
+  versionName: "1.0.9",
+  versionCode: 10,
+  apkSize: "64.6 MB",
   apkDownloadUrl: "http://192.168.8.143:8787/download-preview",
 } as const;
