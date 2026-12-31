@@ -197,6 +197,10 @@ export default function Home() {
                 ملف APK رسمي من حراج يمني — النسخة غير منشورة حاليًا على Google Play
               </p>
 
+              <p className={styles.heroNote} role="status">
+                نسخة تجريبية: خادم السوق متوقف مؤقتًا؛ ستعمل الإعلانات والحسابات عند إعادة تشغيله. التحقق من التحديثات مستقل عن خادم السوق.
+              </p>
+
               <div className={styles.trustRow} aria-label="نقاط الثقة">
                 <div className={styles.trustItem}>
                   <BadgeCheckIcon width={18} height={18} />

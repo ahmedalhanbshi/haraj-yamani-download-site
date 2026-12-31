@@ -3,9 +3,9 @@
   overflow-x: clip;
   width: 100%;
   background:
-    radial-gradient(circle at 10% 8%, rgba(255, 107, 26, 0.12), transparent 18%),
-    radial-gradient(circle at 88% 12%, rgba(225, 29, 46, 0.08), transparent 16%),
-    linear-gradient(180deg, #fff7f1 0%, #f8fafc 44%, #f8fafc 100%);
+    radial-gradient(circle at 10% 8%, rgba(180, 92, 54, 0.12), transparent 18%),
+    radial-gradient(circle at 88% 12%, rgba(173, 78, 62, 0.08), transparent 16%),
+    linear-gradient(180deg, #f9eee7 0%, #faf8f5 44%, #faf8f5 100%);
 }
 
 .backdrop {
@@ -29,7 +29,7 @@
   height: 22rem;
   top: -7rem;
   inset-inline-end: -6rem;
-  background: radial-gradient(circle, rgba(255, 107, 26, 0.28), transparent 68%);
+  background: radial-gradient(circle, rgba(180, 92, 54, 0.28), transparent 68%);
 }
 
 .backdropBlobB {
@@ -37,7 +37,7 @@
   height: 18rem;
   top: 18rem;
   inset-inline-start: -7rem;
-  background: radial-gradient(circle, rgba(225, 29, 46, 0.16), transparent 66%);
+  background: radial-gradient(circle, rgba(173, 78, 62, 0.16), transparent 66%);
 }
 
 .backdropBlobC {
@@ -45,7 +45,7 @@
   height: 16rem;
   bottom: 10rem;
   inset-inline-end: 16%;
-  background: radial-gradient(circle, rgba(233, 75, 27, 0.12), transparent 64%);
+  background: radial-gradient(circle, rgba(152, 69, 36, 0.12), transparent 64%);
 }
 
 .shell {
@@ -134,7 +134,7 @@
   padding: 12px 18px;
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
   color: #fff;
-  box-shadow: 0 16px 28px rgba(255, 107, 26, 0.22);
+  box-shadow: 0 16px 28px rgba(180, 92, 54, 0.22);
   white-space: nowrap;
 }
 
@@ -161,8 +161,8 @@
   border-radius: 32px;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.78)),
-    radial-gradient(circle at top right, rgba(255, 107, 26, 0.08), transparent 35%),
-    radial-gradient(circle at bottom left, rgba(225, 29, 46, 0.05), transparent 28%);
+    radial-gradient(circle at top right, rgba(180, 92, 54, 0.08), transparent 35%),
+    radial-gradient(circle at bottom left, rgba(173, 78, 62, 0.05), transparent 28%);
   box-shadow: 0 28px 80px rgba(15, 23, 42, 0.07);
 }
 
@@ -181,11 +181,11 @@
   align-items: center;
   padding: 7px 12px;
   border-radius: 999px;
-  background: rgba(255, 107, 26, 0.12);
+  background: rgba(180, 92, 54, 0.12);
   color: var(--primary-dark);
   font-size: 0.92rem;
   font-weight: 800;
-  border: 1px solid rgba(255, 107, 26, 0.14);
+  border: 1px solid rgba(180, 92, 54, 0.14);
 }
 
 .heroTitle {
@@ -226,24 +226,24 @@
 .primaryButton {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
   color: #fff;
-  box-shadow: 0 16px 28px rgba(255, 107, 26, 0.2);
+  box-shadow: 0 16px 28px rgba(180, 92, 54, 0.2);
 }
 
 .primaryButton:hover,
 .primaryButton:focus-visible {
-  box-shadow: 0 20px 36px rgba(255, 107, 26, 0.24);
+  box-shadow: 0 20px 36px rgba(180, 92, 54, 0.24);
 }
 
 .secondaryButton {
-  border: 1px solid rgba(255, 107, 26, 0.22);
+  border: 1px solid rgba(180, 92, 54, 0.22);
   background: rgba(255, 255, 255, 0.86);
   color: var(--primary-dark);
 }
 
 .secondaryButton:hover,
 .secondaryButton:focus-visible {
-  border-color: rgba(255, 107, 26, 0.36);
-  background: rgba(255, 107, 26, 0.06);
+  border-color: rgba(180, 92, 54, 0.36);
+  background: rgba(180, 92, 54, 0.06);
 }
 
 .heroNote {
@@ -294,8 +294,8 @@
   inset: 10% 8% 12%;
   border-radius: 999px;
   background:
-    radial-gradient(circle at 35% 30%, rgba(255, 107, 26, 0.28), transparent 34%),
-    radial-gradient(circle at 68% 68%, rgba(225, 29, 46, 0.18), transparent 40%);
+    radial-gradient(circle at 35% 30%, rgba(180, 92, 54, 0.28), transparent 34%),
+    radial-gradient(circle at 68% 68%, rgba(173, 78, 62, 0.18), transparent 40%);
   filter: blur(22px);
 }
 
@@ -335,8 +335,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 12% 14%, rgba(255, 107, 26, 0.2), transparent 20%),
-    radial-gradient(circle at 86% 16%, rgba(225, 29, 46, 0.18), transparent 18%),
+    radial-gradient(circle at 12% 14%, rgba(180, 92, 54, 0.2), transparent 20%),
+    radial-gradient(circle at 86% 16%, rgba(173, 78, 62, 0.18), transparent 18%),
     linear-gradient(155deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.14) 100%);
 }
 
@@ -481,8 +481,8 @@
   position: relative;
   aspect-ratio: 1.08;
   background:
-    linear-gradient(160deg, rgba(255, 107, 26, 0.14), rgba(225, 29, 46, 0.08)),
-    #fff7f1;
+    linear-gradient(160deg, rgba(180, 92, 54, 0.14), rgba(173, 78, 62, 0.08)),
+    #f9eee7;
 }
 
 .phoneCardIcon {
@@ -573,7 +573,7 @@
   display: grid;
   place-items: center;
   border-radius: 14px;
-  background: rgba(255, 107, 26, 0.12);
+  background: rgba(180, 92, 54, 0.12);
   color: var(--primary-dark);
   margin-block-end: 12px;
 }
@@ -616,7 +616,7 @@
   width: 128px;
   height: 128px;
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(255, 107, 26, 0.08), transparent 70%);
+  background: radial-gradient(circle, rgba(180, 92, 54, 0.08), transparent 70%);
 }
 
 .featureIcon {
@@ -627,7 +627,7 @@
   display: grid;
   place-items: center;
   border-radius: 18px;
-  background: rgba(255, 107, 26, 0.12);
+  background: rgba(180, 92, 54, 0.12);
   color: var(--primary-dark);
   margin-block-end: 12px;
 }
@@ -681,7 +681,7 @@
   color: #fff;
   font-weight: 900;
   margin-block-end: 12px;
-  box-shadow: 0 12px 22px rgba(255, 107, 26, 0.18);
+  box-shadow: 0 12px 22px rgba(180, 92, 54, 0.18);
 }
 
 .stepTitle {
@@ -717,7 +717,7 @@
   border: 1px solid rgba(15, 23, 42, 0.08);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.84)),
-    radial-gradient(circle at top right, rgba(255, 107, 26, 0.08), transparent 30%);
+    radial-gradient(circle at top right, rgba(180, 92, 54, 0.08), transparent 30%);
   box-shadow: 0 24px 56px rgba(15, 23, 42, 0.06);
 }
 
@@ -762,7 +762,7 @@
   overflow: hidden;
   border-radius: 24px;
   background:
-    radial-gradient(circle at 30% 30%, rgba(255, 107, 26, 0.1), transparent 26%),
+    radial-gradient(circle at 30% 30%, rgba(180, 92, 54, 0.1), transparent 26%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.8));
   border: 1px solid rgba(15, 23, 42, 0.06);
 }
@@ -772,7 +772,7 @@
   width: 15rem;
   height: 15rem;
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(255, 107, 26, 0.3), transparent 68%);
+  background: radial-gradient(circle, rgba(180, 92, 54, 0.3), transparent 68%);
   filter: blur(24px);
 }
 
@@ -783,8 +783,8 @@
   display: grid;
   place-items: center;
   border-radius: 32px;
-  background: linear-gradient(135deg, rgba(255, 107, 26, 0.12), rgba(225, 29, 46, 0.08));
-  box-shadow: 0 20px 42px rgba(255, 107, 26, 0.14);
+  background: linear-gradient(135deg, rgba(180, 92, 54, 0.12), rgba(173, 78, 62, 0.08));
+  box-shadow: 0 20px 42px rgba(180, 92, 54, 0.14);
 }
 
 .safetyLogoInner {
@@ -865,7 +865,7 @@
 
 .headerCta:focus-visible,
 .primaryButton:focus-visible {
-  outline-color: rgba(255, 107, 26, 0.45);
+  outline-color: rgba(180, 92, 54, 0.45);
 }
 
 @media (min-width: 640px) {

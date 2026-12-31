@@ -1,20 +1,24 @@
 export const appRelease = {
   appName: "حراج يمني",
   appNameLatin: "Haraj Yamani",
-  versionName: "1.0.2",
-  versionCode: 3,
-  apkSize: "62.6 MB",
+  versionName: "1.0.4",
+  versionCode: 5,
+  apkSize: "64.2 MB",
+  apkBytes: 67294132,
+  sha256: "9ecbd976be8ba7fe045dede980093b089a768c89637046dcc2aa4771715c2c80",
+  packageName: "com.harajyamani.app",
+  channel: "direct",
   minimumAndroid: 24,
   minimumAndroidLabel: "Android 7.0 أو أحدث",
   apkDownloadPath: "/download",
   apkDownloadUrl:
-    "https://github.com/ahmedalhanbshi/haraj-yamani-download-site/releases/download/v1.0.2-demo.3/haraj-yamani-demo.apk",
-  releaseDate: "2026-07-06",
+    "https://github.com/ahmedalhanbshi/haraj-yamani-download-site/releases/download/v1.0.4-direct.5/haraj-yamani.apk",
+  releaseDate: "2026-12-31",
   releaseNotes: [
-    "إصلاح ظهور صور المستخدمين في الإشعارات.",
-    "إصلاح صور الإعلانات داخل الإشعارات.",
-    "دعم إصلاح روابط الصور القديمة تلقائيًا.",
-    "تحسين التعامل مع روابط Cloudflare المتغيرة.",
+    "نظام تحديث مباشر داخل تطبيق حراج يمني مع استكمال التنزيل والتحقق من سلامة الملف.",
+    "هوية بصرية برتقالية هادئة وتباين أوضح.",
+    "التحقق من التحديثات حتى عند توقف خادم السوق مؤقتًا.",
+    "الإصدار تجريبي، وخدمات السوق تتطلب إعادة تشغيل الخادم.",
   ],
   contactEmail: "info@harajyamani.com",
   privacyPolicyPath: "/privacy",
@@ -22,7 +26,7 @@ export const appRelease = {
 } as const;
 
 export const siteBrand = {
-  primaryColor: "#ff6b1a",
-  secondaryColor: "#e11d2e",
-  neutralBackground: "#f8fafc",
+  primaryColor: "#b45c36",
+  secondaryColor: "#ad4e3e",
+  neutralBackground: "#faf8f5",
 } as const;

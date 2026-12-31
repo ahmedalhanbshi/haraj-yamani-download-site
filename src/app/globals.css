@@ -1,20 +1,20 @@
 :root {
   color-scheme: light;
-  --bg: #f8fafc;
+  --bg: #faf8f5;
   --surface: #ffffff;
-  --surface-soft: #fff7f1;
+  --surface-soft: #f9eee7;
   --surface-muted: #f1f5f9;
   --text-dark: #111827;
   --text: #111827;
   --text-muted: #64748b;
   --border: rgba(15, 23, 42, 0.08);
-  --primary: #ff6b1a;
-  --primary-dark: #e94b1b;
-  --accent-red: #e11d2e;
-  --brand: #ff6b1a;
-  --brand-strong: #e94b1b;
-  --brand-soft: rgba(255, 107, 26, 0.1);
-  --accent: #e11d2e;
+  --primary: #b45c36;
+  --primary-dark: #984524;
+  --accent-red: #ad4e3e;
+  --brand: #b45c36;
+  --brand-strong: #984524;
+  --brand-soft: rgba(180, 92, 54, 0.1);
+  --accent: #ad4e3e;
   --shadow: 0 18px 52px rgba(15, 23, 42, 0.08);
   --radius-xl: 32px;
   --radius-lg: 24px;
@@ -32,8 +32,8 @@ body {
   min-height: 100%;
   margin: 0;
   background:
-    radial-gradient(circle at top right, rgba(255, 107, 26, 0.08), transparent 26%),
-    radial-gradient(circle at left 18%, rgba(225, 29, 46, 0.06), transparent 18%),
+    radial-gradient(circle at top right, rgba(180, 92, 54, 0.08), transparent 26%),
+    radial-gradient(circle at left 18%, rgba(173, 78, 62, 0.06), transparent 18%),
     var(--bg);
   color: var(--text);
   font-family: var(--font-thmanyah), system-ui, sans-serif;
@@ -64,7 +64,7 @@ img {
 }
 
 ::selection {
-  background: rgba(255, 107, 26, 0.16);
+  background: rgba(180, 92, 54, 0.16);
 }
 
 @media (prefers-reduced-motion: no-preference) {
