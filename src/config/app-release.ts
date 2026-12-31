@@ -35,15 +35,15 @@ export const siteBrand = {
 // is the same signed official application, temporarily served only by the owner's LAN.
 export const homeSiteRelease = {
   ...appRelease,
-  versionName: "1.0.15",
-  versionCode: 16,
-  apkSize: "64.7 MB",
-  apkBytes: 67867688,
-  sha256: "084280f9ea6c234e549e3c2b9d9701f9ecb0902c778f0ec02771d8a83f61affe",
+  versionName: "1.0.16",
+  versionCode: 17,
+  apkSize: "64.8 MB",
+  apkBytes: 67900456,
+  sha256: "cb2ccd770df814931e89ab9a024f6297e6014740e96dd4029de38c50da0ea77c",
   releaseNotes: [
-    "إتاحة تعديل التعليقات والردود من التطبيق.",
-    "الاحتفاظ بالمسودة عند فشل الحفظ ومنع تعديل تعليق الغير.",
-    "حماية نافذة التعليقات عند تغيير الحساب.",
+    "تحديث المحادثات تلقائيًا أثناء ظهورها فقط.",
+    "تقليل طلبات القراءة المتكررة وحفظ تنبيه فشل الإرسال.",
+    "تصحيح توقيت الرسائل.",
   ],
   apkDownloadUrl: "http://192.168.8.143:8787/download-preview",
 } as const;
